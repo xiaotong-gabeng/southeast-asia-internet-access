@@ -4,6 +4,8 @@ This data analysis compares internet use in **Indonesia, Malaysia, the Philippin
 
 ![Trends in internet use for the six countries from 2015 to 2024](results/internet_use_trends.png)
 
+[Download the one-page English data brief (PDF)](brief/southeast-asia-internet-use-brief.pdf)
+
 ## Findings
 
 - The highest-to-lowest gap narrowed from **57.0 percentage points in 2015** to **30.8 points in 2024**, a reduction of **26.2 points**.
@@ -36,3 +38,12 @@ Restart the kernel and run all cells. The analysis reads the bundled snapshot, s
 | [Country–year observations](results/internet_use_by_country_year.csv) | Full 2015–2025 analysis grid |
 | [Coverage audit](results/coverage.csv) | Latest reported year and missing years by country |
 | [Latest common year table](results/latest_common_year.csv) | Comparable 2015 and 2024 values and percentage-point changes |
+
+## Rebuild the one-page brief
+
+After running the notebook, install ReportLab and rebuild the PDF from the exported tables.
+
+```sh
+python -m pip install "reportlab>=4,<5"
+python brief/generate_brief.py
+```
