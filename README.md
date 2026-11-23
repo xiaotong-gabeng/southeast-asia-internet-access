@@ -47,3 +47,13 @@ After running the notebook, install ReportLab and rebuild the PDF from the expor
 python -m pip install "reportlab>=4,<5"
 python brief/generate_brief.py
 ```
+
+## Check for new data and revisions
+
+```sh
+python check_data_revisions.py --output-dir refresh-results
+```
+
+The command checks the World Bank API against the bundled source snapshot. It identifies new, revised, and withdrawn values and automatically selects the latest year with data for all six countries. The optional output directory receives the candidate snapshot, a revision log, and an updated same-year comparison as CSV. The bundled snapshot remains the reference for the published notebook and brief. Pass `--candidate PATH` to compare a saved API response offline.
+
+Run `python -m unittest -v test_data_revisions` to check the handling of incomplete years, revised and withdrawn values, zero values, and duplicate rows.
